@@ -27,7 +27,6 @@ def get_config_training(
     use_new_attention_order,
     interval,
     beta_max,
-    snr_threshold,
 ):
     
     source_name = source_name.split(",")
@@ -65,7 +64,6 @@ def get_config_training(
             "interval": interval,
             "beta_max": beta_max,
             "nfe": None,
-            "snr_threshold": snr_threshold,
             "n_timestep": interval,
             "linear_end": beta_max / interval,
             "schedule": "linear",

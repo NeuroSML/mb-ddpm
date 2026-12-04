@@ -126,7 +126,7 @@ def run_ddpm_sampling(
 
         # compute the hybrid estimator hat{x}_0^hybrid
         pred_x0 = pred_x0_fn(
-            diffusion, step, xt, xT, out_marginal, out_conditional, clip_denoise
+            diffusion, step, xt, xT, out_marginal, out_conditional, clip_denoise, range_x
         )
 
         # sample from the posterior distribution

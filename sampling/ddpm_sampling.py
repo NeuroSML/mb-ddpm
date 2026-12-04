@@ -8,7 +8,7 @@ from runners.conditional_multi_bridge import p_posterior as cmb_p_posterior
 
 @torch.no_grad()
 def pred_x0_fn(
-    diffusion, step, xt, xT, out_marginal, out_conditional, clip_denoise
+    diffusion, step, xt, xT, out_marginal, out_conditional, clip_denoise, range_x
 ):
     """ hat{x}_0^{hybrid}(x^{1:K}_t, x^{1:K}_T, t) = 
     (1 - lambda_t) hat{x}_0^{marg}(x^{1:K}_t, t) + 
@@ -46,13 +46,9 @@ def pred_x0_fn(
     # hybrid estimator hat{x}_0^{hybrid}(x^{1:K}_t, x^{1:K}_T, t)
     pred_x0 = lambda_t * pred_x0_conditional + (1 - lambda_t) * pred_x0_marginal
 
-    # clip denoised prediction to valid range
+    # clip prediction to valid range
     if clip_denoise:
-        n_channels = pred_x0.shape[1]
-        if n_channels == 1:
-            pred_x0.clamp_(-1.0, 1.0)
-        elif n_channels == 3:
-            pred_x0.clamp_(0, 1.0)
+        pred_x0 = pred_x0.clamp(min=range_x[0], max=range_x[1])
 
     return pred_x0
 
@@ -83,8 +79,19 @@ def run_ddpm_sampling(
     net_marginal,
     net_conditional,
     clip_denoise,
+    range_x,
 ):
-
+    
+    # if clip denoise check that the correct range is used 
+    if clip_denoise:
+        min_val = xT.min().item()
+        max_val = xT.max().item()
+        if min_val < range_x[0] or max_val > range_x[1]:
+            raise ValueError(
+                f"clip_denoise is True but the input xT has values outside the specified range {range_x}. "
+                f"min(xT)={min_val}, max(xT)={max_val}"
+            )
+        
     # determine at which steps to log intermediate predictions
     log_steps_size = 200
     log_steps = steps

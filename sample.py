@@ -152,7 +152,8 @@ def main():
         net_marginal=net_marginal,
         net_conditional=net_conditional,
         diffusion=diffusion,
-        clip_denoise=True,
+        clip_denoise=config["diffusion"]["clip_denoise"],
+        range_x=config["diffusion"]["range_x"],
         steps=steps,
     )
 

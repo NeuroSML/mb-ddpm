@@ -191,7 +191,7 @@ python3 sample.py \
     --data_config=configs/{YOUR_DATA}_config.yaml \
     --model_config=configs/model_config.yaml \
     --diffusion_config=configs/diffusion_config.yaml \
-    -sampling_config=configs/sampling_config.yaml
+    --sampling_config=configs/sampling_config.yaml
 ```
 
 Make sure the appropriate model checkpoint is available and that the configuration settings match the model you wish to sample from.

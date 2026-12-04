@@ -112,6 +112,8 @@ def get_config_sample(
     interval,
     beta_max,
     snr_threshold,
+    clip_denoise,
+    range_x,
 ):
     source_name = source_name.split(",")
     n_sources = len(source_name)
@@ -141,7 +143,6 @@ def get_config_sample(
             "interval": interval,
             "beta_max": beta_max,
             "nfe": None,
-            "snr_threshold": snr_threshold,
             "n_timestep": interval,
             "linear_end": beta_max / interval,
             "schedule": "linear",
@@ -164,6 +165,11 @@ def get_config_sample(
         },
         "training": {
             "ema": ema,
+        },
+        "sampling": {
+            "snr_threshold": snr_threshold,
+            "clip_denoise": clip_denoise,
+            "range_x": range_x,
         },
     }
 

@@ -39,6 +39,7 @@ def main():
     parser.add_argument("--data_config", type=str)
     parser.add_argument("--model_config", type=str)
     parser.add_argument("--diffusion_config", type=str)
+    parser.add_argument("--sampling_config", type=str)
     parser.add_argument("--save_dir", type=str, default="./results")
     args = parser.parse_args()
 
@@ -63,8 +64,9 @@ def main():
     model_config = load_yaml(args.model_config)
     diffusion_config = load_yaml(args.diffusion_config)
     data_config = load_yaml(args.data_config)
+    sampling_config = load_yaml(args.sampling_config)
     config = get_config_sample(
-        **{**model_config, **diffusion_config, **data_config}
+        **{**model_config, **diffusion_config, **data_config, **sampling_config}
     )
     print("Loaded configuration:", config)
 
@@ -81,7 +83,7 @@ def main():
     )
     diffusion = Diffusion(
         betas=betas, n_sources=config["diffusion"]["n_sources"], 
-        snr_threshold=config["diffusion"]["snr_threshold"], device=DEVICE
+        snr_threshold=config["sampling"]["snr_threshold"], device=DEVICE
     )
 
     # conditional diffusion net
@@ -152,8 +154,8 @@ def main():
         net_marginal=net_marginal,
         net_conditional=net_conditional,
         diffusion=diffusion,
-        clip_denoise=config["diffusion"]["clip_denoise"],
-        range_x=config["diffusion"]["range_x"],
+        clip_denoise=config["sampling"]["clip_denoise"],
+        range_x=config["sampling"]["range_x"],
         steps=steps,
     )
 

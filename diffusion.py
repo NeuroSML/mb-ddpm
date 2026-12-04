@@ -61,7 +61,7 @@ def compute_gaussian_product_coef(coef1, coef2, sigma1, sigma2):
 
 
 class Diffusion(ABC):
-    def __init__(self, betas, n_sources, snr_threshold, device):
+    def __init__(self, betas, n_sources, device, snr_threshold = None):
 
         self.device = device
         self.max_t = len(betas) - 1
@@ -104,10 +104,11 @@ class Diffusion(ABC):
         )
         self.std_fsc = torch.sqrt(var)
 
-        # signal to noise weight
-        self.lambd = (self.mu_fc_1**2) / (
-            self.std_fc**2 * snr_threshold + self.mu_fc_1**2
-        )
+        # signal to noise weight, only for sampling
+        if snr_threshold is not None: 
+            self.lambd = (self.mu_fc_1**2) / (
+                self.std_fc**2 * snr_threshold + self.mu_fc_1**2
+            )
 
     def get_param_fwd(self, step, xdim=None):
         coef_fwd = self.coef_fwd[step]

@@ -89,8 +89,7 @@ def main():
         ]
     )
     diffusion = Diffusion(
-        betas=betas, n_sources=config["diffusion"]["n_sources"], 
-        snr_threshold=config["diffusion"]["snr_threshold"], device=DEVICE
+        betas=betas, n_sources=config["diffusion"]["n_sources"], device=DEVICE
     )
 
     # conditional diffusion net

@@ -1,0 +1,5 @@
+# Defaults for image sampling.
+
+snr_threshold: 4
+clip_denoise: True
+range_x: [0.0, 1.0] # range of values that the data can take, used for clipping the denoised output

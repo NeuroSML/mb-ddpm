@@ -1,0 +1,8 @@
+.DS_Store
+.vscode/
+__pycache__/
+test_sample.py
+test_training.py
+configs/model_config_local.yaml
+receive_hx1.sh
+scp_result.exp

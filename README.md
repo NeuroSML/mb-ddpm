@@ -202,12 +202,13 @@ Make sure the appropriate model checkpoint is available and that the configurati
 If you find this work useful, please consider citing:
 
 ```bibtex
-@inproceedings{Monod2026,
-  series = {NeurIPS 2026},
-  title = {Multi-Bridge Denoising Diffusion Probabilistic Models},
-  booktitle = {40th Conference on Neural Information Processing Systems (NeurIPS 2026)},
-  author = {Monod, Mélodie and Ganjgahi, Habib},
-  year = {2026},
+@inproceedings{
+monod2026multibridge,
+title={Multi-Bridge Denoising Diffusion Probabilistic Models},
+author={M{\'e}lodie Monod and Habib Ganjgahi},
+booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
+year={2026},
+url={https://openreview.net/forum?id=sPUcecZGfS}
 }
 ```
 
